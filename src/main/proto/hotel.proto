@@ -1,0 +1,15 @@
+syntax="proto3";
+package hotel;
+option java_package="com.example.hotel.grpc";
+option java_multiple_files=true;
+service HotelService {
+ rpc Get(Id) returns (ReservationMessage);
+ rpc List(Empty) returns (ReservationList);
+ rpc Save(ReservationMessage) returns (ReservationMessage);
+ rpc Delete(Id) returns (Empty);
+}
+message Empty {}
+message Id { int64 id=1; }
+message ReservationMessage { int64 id=1; int64 clientId=2; int64 chambreId=3; string dateDebut=4; string dateFin=5; string preferences=6; }
+message ReservationList { repeated ReservationMessage reservations=1; }
+
